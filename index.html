@@ -31,6 +31,7 @@
                 --accent-code: #00ff9d;
                 --accent-ai: #a855f7;
                 --accent-knowledge: #f59e0b;
+                --accent-database: #06b6d4;
 
                 /* Spacing */
                 --space-xs: 4px;
@@ -208,6 +209,10 @@
                 --card-accent: var(--accent-knowledge);
             }
 
+            .product-card[data-category="database"] {
+                --card-accent: var(--accent-database);
+            }
+
             /* Coming Soon Badge */
             .coming-soon {
                 font-family: "Fira Code", monospace;
@@ -220,6 +225,17 @@
                 letter-spacing: 1px;
                 margin-top: var(--space-sm);
                 align-self: flex-start;
+            }
+
+            /* Projects Section */
+            .projects-section {
+                margin-top: var(--space-4xl);
+            }
+
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-lg);
             }
 
             /* Tutorials Section */
@@ -253,6 +269,7 @@
             /* Responsive */
             @media (max-width: 768px) {
                 .products-grid,
+                .projects-grid,
                 .tutorials-grid {
                     grid-template-columns: repeat(2, 1fr);
                 }
@@ -269,6 +286,7 @@
                 }
 
                 .products-grid,
+                .projects-grid,
                 .tutorials-grid {
                     grid-template-columns: 1fr;
                 }
@@ -315,7 +333,7 @@
                     <div class="section-header">
                         <h2 class="section-title">Products</h2>
                         <p class="section-desc">
-                            核心产品集。编程教程、AI 工具与知识项目，只做值得深入的东西。
+                            核心产品集。编程教程、AI 工作空间与知识项目，只做值得深入的东西。
                         </p>
                     </div>
 
@@ -367,6 +385,46 @@
                     </div>
                 </section>
             </main>
+
+            <section id="projects" class="projects-section">
+                <div class="section-header">
+                    <h2 class="section-title">Projects</h2>
+                    <p class="section-desc">
+                        开源工程项目。从底层存储到 AI 工作空间，
+                        每一行代码与设计文档全部开放。
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <a
+                        href="https://savechina.github.io/boltdb-rs"
+                        class="product-card"
+                        data-category="database"
+                        aria-label="boltdb-rs — 纯 Rust 实现的嵌入式键值存储，兼容 bbolt"
+                    >
+                        <span class="product-tag">Database</span>
+                        <h2>boltdb-rs</h2>
+                        <p>
+                            纯 Rust 实现的嵌入式键值存储。单文件、ACID 事务，
+                            与 Go bbolt v1.4.0 文件格式完全兼容。
+                        </p>
+                    </a>
+
+                    <a
+                        href="https://renyan.org/zen"
+                        class="product-card"
+                        data-category="ai"
+                        aria-label="Zenspace — 个人 AI Agentic 工作空间"
+                    >
+                        <span class="product-tag">AI Agentic</span>
+                        <h2>Zenspace</h2>
+                        <p>
+                            个人 AI Agentic 工作空间。自学习知识系统，
+                            构建你的维基，跨会话记忆，随决策进化。
+                        </p>
+                    </a>
+                </div>
+            </section>
 
             <section id="tutorials" class="tutorials-section">
                 <div class="section-header">
