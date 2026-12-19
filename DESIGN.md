@@ -115,11 +115,11 @@
 - Product name in Fira Code, 3.5rem, tight letter-spacing
 - Dot separator (.) in accent color
 - Tagline in uppercase, muted, letter-spaced, with `Core Studio` in a `lang="en"` span
-- One-line value prop (`.value-line`) under the tagline in --text-secondary, 1rem: `分享编程教程、AI 工作空间与开源项目，把实践经验转化为可复用的价值。`
+- One-line value statement (`.value-line`) under the tagline in --text-secondary, 1rem: `一个人能做的最好的事，就是帮助另一个人知道得更多。`
 - Products intro (`.section-desc`): `核心产品集：Hello.编程、Zenspace 与准备中的 Hello.世界。`
 - Section nav (Products / Projects / Tutorials / Blog ↗) with 44px min-height touch targets; `aria-label="主导航"`
 - **Nav link states:** `.nav-link` has visited, hover, focus-visible, active; active also changes border-color to accent
-- **Header row:** `.header-inner` uses `column-gap: var(--space-sm)` and `row-gap: var(--space-lg)`; nav sits inline at ≥~1111px and stacks below the title when the row cannot fit
+- **Header row:** `.header-inner` uses `column-gap: var(--space-sm)` and `row-gap: var(--space-lg)`; nav sits inline at ≥~962px and stacks below the title when the row cannot fit
 - **Mobile (≤600px):** `.header-nav` gets `width: 100%`, `min-width: 0`, `max-width: 100%`; no `flex-shrink: 0`; header stacks nav below title; vertical padding reduces from 64px to 48px; no horizontal width override at 600px
 - Skip link (`.skip-link`): `position: fixed;`, visible on focus; `:focus` outline `2px solid var(--text-primary)`, `outline-offset: 2px`; jumps to `<main id="main" tabindex="-1" aria-label="主要内容">`
 
