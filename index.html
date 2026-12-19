@@ -1,14 +1,20 @@
-<!--<meta http-equiv="refresh" content="0;url=https://renyan.org" />-->
 <!doctype html>
 <html lang="zh-CN">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>RenYan.org — Core Studio</title>
+        <meta name="description" content="RenYan.org Core Studio — 分享编程教程、AI 工作空间、开源项目与知识内容。" />
+        <meta name="theme-color" content="#050505" />
+        <meta property="og:title" content="RenYan.org — Core Studio" />
+        <meta property="og:description" content="分享编程教程、AI 工作空间、开源项目与知识内容。" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://renyan.org/" />
+        <meta name="twitter:card" content="summary" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400&display=swap"
             rel="stylesheet"
         />
         <style>
@@ -21,7 +27,7 @@
                 /* Text */
                 --text-primary: #eeeeee;
                 --text-secondary: #999999;
-                --text-muted: #666666;
+                --text-muted: #8a8a8a;
 
                 /* Borders */
                 --border-subtle: #222222;
@@ -44,6 +50,16 @@
                 --space-4xl: 80px;
             }
 
+            html {
+                color-scheme: dark;
+                scrollbar-color: var(--border-hover) var(--bg-primary);
+            }
+
+            ::selection {
+                background: var(--accent-code);
+                color: var(--bg-primary);
+            }
+
             body {
                 font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
                     sans-serif;
@@ -56,12 +72,34 @@
                 min-height: 100vh;
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
+                caret-color: var(--accent-code);
             }
 
             .container {
                 max-width: 1000px;
                 width: 90%;
                 padding: var(--space-3xl) 0;
+            }
+
+            /* Skip Link */
+            .skip-link {
+                position: fixed;
+                left: var(--space-lg);
+                top: -100px;
+                z-index: 1000;
+                background: var(--accent-code);
+                color: var(--bg-primary);
+                font-family: "Fira Code", monospace;
+                font-size: 0.85rem;
+                font-weight: 700;
+                padding: var(--space-sm) var(--space-md);
+                text-decoration: none;
+            }
+
+            .skip-link:focus {
+                top: var(--space-lg);
+                outline: 2px solid var(--text-primary);
+                outline-offset: 2px;
             }
 
             /* Header */
@@ -88,10 +126,70 @@
             .tagline {
                 color: var(--text-muted);
                 font-size: 0.85rem;
-                margin-top: var(--space-md);
+                margin: var(--space-md) 0 0;
                 text-transform: uppercase;
                 letter-spacing: 2px;
                 font-family: "Fira Code", monospace;
+            }
+
+            .value-line {
+                color: var(--text-secondary);
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: var(--space-sm) 0 0;
+            }
+
+            .header-inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                column-gap: var(--space-sm);
+                row-gap: var(--space-lg);
+            }
+
+            .header-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .nav-link {
+                box-sizing: border-box;
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-sm);
+                min-height: 44px;
+                padding: 0 var(--space-md);
+                font-family: "Fira Code", monospace;
+                font-size: 0.75rem;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: var(--text-secondary);
+                text-decoration: none;
+                border: 1px solid var(--border-hover);
+                transition: border-color 0.25s ease, color 0.25s ease;
+            }
+
+            .nav-link:visited {
+                color: var(--text-muted);
+            }
+
+            .nav-link:hover {
+                color: var(--accent-code);
+                border-color: var(--accent-code);
+            }
+
+            .nav-link:focus-visible {
+                outline: 2px solid var(--accent-code);
+                outline-offset: 2px;
+            }
+
+            .nav-link:active {
+                color: var(--accent-code);
+                border-color: var(--accent-code);
             }
 
             /* Products Section */
@@ -113,7 +211,7 @@
 
             .section-desc {
                 color: var(--text-secondary);
-                font-size: 0.9rem;
+                font-size: 1rem;
                 line-height: 1.6;
                 margin: 0;
                 max-width: 600px;
@@ -122,8 +220,11 @@
             /* Product Grid */
             .products-grid {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
                 gap: var(--space-lg);
+                list-style: none;
+                margin: 0;
+                padding: 0;
             }
 
             /* Product Card */
@@ -133,7 +234,7 @@
                 padding: var(--space-xl);
                 text-decoration: none;
                 color: inherit;
-                transition: all 0.25s ease;
+                transition: border-color 0.25s ease, transform 0.25s ease;
                 position: relative;
                 overflow: hidden;
                 display: flex;
@@ -146,33 +247,73 @@
                 transform: translateY(-4px);
             }
 
+            .product-card:active {
+                transform: translateY(-2px);
+            }
+
             .product-card:focus-visible {
                 outline: 2px solid var(--card-accent, var(--accent-code));
                 outline-offset: 2px;
             }
 
             .product-card::after {
-                content: "\2192";
+                content: "\2197";
                 position: absolute;
                 bottom: var(--space-lg);
                 right: var(--space-lg);
                 font-size: 1.25rem;
                 color: var(--card-accent, var(--accent-code));
-                opacity: 0;
+                opacity: 0.35;
                 transition: opacity 0.25s ease;
             }
 
-            .product-card:hover::after {
+            .product-card[href^="#"]::after {
+                content: "\2193";
+            }
+
+            .product-card:hover::after,
+            .product-card:focus-visible::after {
                 opacity: 1;
+            }
+
+            .product-card:not(.product-card--featured):visited .product-tag {
+                color: var(--text-muted);
+                border-color: var(--border-subtle);
+            }
+
+            /* Featured product card (primary CTA) */
+            .product-card--featured {
+                border-color: var(--accent-code);
+            }
+
+            .product-card--featured .product-tag {
+                background: var(--accent-code);
+                color: var(--bg-primary);
+                font-weight: 700;
+            }
+
+            /* Static placeholder card (non-interactive) */
+            .product-card--static {
+                cursor: default;
+            }
+
+            .product-card--static:hover,
+            .product-card--static:active {
+                border-color: var(--border-subtle);
+                transform: none;
+            }
+
+            .product-card--static::after {
+                content: none;
             }
 
             .product-tag {
                 font-family: "Fira Code", monospace;
-                font-size: 0.65rem;
+                font-size: 0.7rem;
                 color: var(--card-accent, var(--accent-code));
                 border: 1px solid var(--card-accent, var(--accent-code));
                 padding: 2px 8px;
-                border-radius: 3px;
+                border-radius: 4px;
                 display: inline-block;
                 margin-bottom: var(--space-md);
                 text-transform: uppercase;
@@ -180,7 +321,7 @@
                 align-self: flex-start;
             }
 
-            .product-card h2 {
+            .product-card h3 {
                 font-family: "Fira Code", monospace;
                 font-size: 1.25rem;
                 font-weight: 700;
@@ -189,7 +330,7 @@
             }
 
             .product-card p {
-                font-size: 0.85rem;
+                font-size: 1rem;
                 line-height: 1.6;
                 color: var(--text-secondary);
                 margin: 0;
@@ -216,11 +357,11 @@
             /* Coming Soon Badge */
             .coming-soon {
                 font-family: "Fira Code", monospace;
-                font-size: 0.6rem;
+                font-size: 0.7rem;
                 color: var(--text-muted);
                 border: 1px solid var(--border-subtle);
                 padding: 2px 6px;
-                border-radius: 3px;
+                border-radius: 4px;
                 text-transform: uppercase;
                 letter-spacing: 1px;
                 margin-top: var(--space-sm);
@@ -234,8 +375,11 @@
 
             .projects-grid {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
                 gap: var(--space-lg);
+                list-style: none;
+                margin: 0;
+                padding: 0;
             }
 
             /* Tutorials Section */
@@ -243,10 +387,13 @@
                 margin-top: var(--space-4xl);
             }
 
-.tutorials-grid {
+            .tutorials-grid {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
                 gap: var(--space-lg);
+                list-style: none;
+                margin: 0;
+                padding: 0;
             }
 
             /* Footer */
@@ -255,6 +402,48 @@
                 padding-top: var(--space-xl);
                 border-top: 1px solid var(--border-subtle);
                 text-align: center;
+            }
+
+            .footer-nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: var(--space-sm);
+                margin-bottom: var(--space-md);
+            }
+
+            .footer-link {
+                box-sizing: border-box;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                min-height: 44px;
+                padding: 0 var(--space-sm);
+                font-family: "Fira Code", monospace;
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: var(--text-secondary);
+                text-decoration: none;
+                transition: color 0.25s ease;
+            }
+
+            .footer-link:visited {
+                color: var(--text-muted);
+            }
+
+            .footer-link:hover,
+            .footer-link:focus-visible {
+                color: var(--accent-code);
+            }
+
+            .footer-link:focus-visible {
+                outline: 2px solid var(--accent-code);
+                outline-offset: 2px;
+            }
+
+            .footer-link:active {
+                color: var(--accent-code);
             }
 
             footer p {
@@ -266,14 +455,17 @@
                 margin: 0;
             }
 
+            .product-item {
+                display: flex;
+                min-width: 0;
+            }
+
+            .product-item > .product-card {
+                width: 100%;
+            }
+
             /* Responsive */
             @media (max-width: 768px) {
-                .products-grid,
-                .projects-grid,
-                .tutorials-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-
                 h1 {
                     font-size: 2.5rem;
                 }
@@ -281,14 +473,11 @@
 
             @media (max-width: 600px) {
                 .container {
-                    width: 92%;
                     padding: var(--space-2xl) 0;
                 }
 
-                .products-grid,
-                .projects-grid,
-                .tutorials-grid {
-                    grid-template-columns: 1fr;
+                .header-nav {
+                    width: 100%;
                 }
 
                 h1 {
@@ -302,6 +491,40 @@
 
                 .product-card {
                     min-height: 160px;
+                }
+            }
+
+            @media (min-width: 649px) and (max-width: 986px) {
+                .products-grid > .product-item:last-child {
+                    grid-column: 1 / -1;
+                    justify-self: center;
+                    width: calc((100% - var(--space-lg)) / 2);
+                }
+            }
+
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .product-card,
+                .product-card::after,
+                .nav-link,
+                .footer-link {
+                    transition: none;
+                }
+
+                .product-card:hover,
+                .product-card:active {
+                    transform: none;
                 }
             }
         </style>
@@ -321,204 +544,271 @@
             gtag("config", "G-JBDQHSMGWL");
         </script>
     </head>
-    <body>
+    <body id="top">
+        <a class="skip-link" href="#main">跳到主要内容</a>
         <div class="container">
             <header>
-                <h1>RenYan<span class="dot">.</span></h1>
-                <p class="tagline">Core Studio — 只言核心，研透底层。</p>
+                <div class="header-inner">
+                    <div>
+                        <h1>RenYan<span class="dot">.</span></h1>
+                        <p class="tagline">
+                            <span lang="en">Core Studio</span> — 只言核心，研透底层。
+                        </p>
+                        <p class="value-line">
+                            分享编程教程、AI 工作空间与开源项目，把实践经验转化为可复用的价值。
+                        </p>
+                    </div>
+                    <nav class="header-nav" aria-label="主导航">
+                        <a href="#products" class="nav-link" lang="en">Products</a>
+                        <a href="#projects" class="nav-link" lang="en">Projects</a>
+                        <a href="#tutorials" class="nav-link" lang="en">Tutorials</a>
+                        <a
+                            href="https://blog.renyan.org"
+                            class="nav-link"
+                            rel="noopener"
+                            lang="en"
+                        >
+                            Blog <span aria-hidden="true">↗</span><span class="sr-only" lang="zh-CN">（外部链接）</span>
+                        </a>
+                    </nav>
+                </div>
             </header>
 
-            <main aria-label="Products">
-                <section class="products-section">
+            <main id="main" tabindex="-1" aria-label="主要内容">
+                <section id="products" class="products-section">
                     <div class="section-header">
-                        <h2 class="section-title">Products</h2>
+                        <h2 class="section-title" lang="en">Products</h2>
                         <p class="section-desc">
-                            核心产品集。编程教程、AI 工作空间与知识项目，只做值得深入的东西。
+                            核心产品集：Hello.编程、Zenspace 与准备中的 Hello.世界。
                         </p>
                     </div>
 
-                    <div class="products-grid">
-                        <a
-                            href="#tutorials"
-                            class="product-card"
-                            data-category="code"
-                            aria-label="Hello.编程 — 编程语言入门与进阶教程"
-                        >
-                            <span class="product-tag">Tutorials</span>
-                            <h2>Hello<span class="dot">.</span>编程</h2>
-                            <p>
-                                从 C 到 Rust，从 Python 到 Swift。
-                                每门语言，只言核心，研透底层。
-                            </p>
-                        </a>
+                    <ul class="products-grid">
+                        <li class="product-item">
+                            <a
+                                href="#tutorials"
+                                class="product-card product-card--featured"
+                                data-category="code"
+                                aria-labelledby="featured-tag featured-title"
+                                aria-describedby="featured-desc featured-cue"
+                            >
+                                <span class="product-tag" id="featured-tag" lang="en">Start here</span>
+                                <h3 id="featured-title"><span lang="en">Hello</span><span class="dot">.</span>编程</h3>
+                                <p id="featured-desc">
+                                    编程语言入门与进阶教程。覆盖 C、Go、Rust、Swift、Python
+                                    与 Ruby。
+                                </p>
+                                <span class="sr-only" id="featured-cue">（跳转到 Tutorials 教程列表）</span>
+                            </a>
+                        </li>
 
-                        <a
-                            href="https://renyan.org/zen"
-                            class="product-card"
-                            data-category="ai"
-                            aria-label="Zenspace — 个人 AI Agentic 工作空间"
-                        >
-                            <span class="product-tag">AI Agentic</span>
-                            <h2>Zenspace</h2>
-                            <p>
-                                个人 AI Agentic 工作空间。自学习知识系统，
-                                构建你的维基，跨会话记忆，随决策进化。
-                            </p>
-                        </a>
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/zen"
+                                class="product-card"
+                                data-category="ai"
+                                rel="noopener"
+                                aria-labelledby="zenspace-tag zenspace-title"
+                                aria-describedby="zenspace-desc zenspace-cue"
+                            >
+                                <span class="product-tag" id="zenspace-tag" lang="en">AI Agentic</span>
+                                <h3 id="zenspace-title" lang="en">Zenspace</h3>
+                                <p id="zenspace-desc">
+                                    个人 <span lang="en">AI Agentic</span> 工作空间。自学习知识库、跨会话记忆与可检索的维基，随决策持续进化。
+                                </p>
+                                <span class="sr-only" id="zenspace-cue">（外部链接）</span>
+                            </a>
+                        </li>
 
-                        <a
-                            href="#"
-                            class="product-card"
-                            data-category="knowledge"
-                            aria-label="Coming Soon — 通用知识与书籍项目，即将推出"
-                        >
-                            <span class="product-tag">Knowledge</span>
-                            <!--
-                            <h2>Hello<span class="dot">.</span>世界</h2>
-                            <p>
-                                通用知识与书籍项目。编程之外的世界，
-                                深度阅读，结构化思考。
-                            </p>
-                            -->
-                            <span class="coming-soon">Coming Soon</span>
-                        </a>
+                        <li class="product-item">
+                            <div
+                                class="product-card product-card--static"
+                                data-category="knowledge"
+                                role="group"
+                                aria-labelledby="hello-world-tag hello-world-title"
+                                aria-describedby="hello-world-desc"
+                            >
+                                <span class="product-tag" id="hello-world-tag" lang="en">Knowledge</span>
+                                <h3 id="hello-world-title"><span lang="en">Hello</span><span class="dot">.</span>世界</h3>
+                                <p id="hello-world-desc">
+                                    通用知识与书籍项目。编程之外的世界，深度阅读，结构化思考。
+                                </p>
+                                <span class="coming-soon" lang="en">Coming Soon</span>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="projects" class="projects-section">
+                    <div class="section-header">
+                        <h2 class="section-title" lang="en">Projects</h2>
+                        <p class="section-desc">
+                            个人开源项目。公开源码与设计文档，分享可复用的价值产出。
+                        </p>
                     </div>
+
+                    <ul class="projects-grid">
+                        <li class="product-item">
+                            <a
+                                href="https://savechina.github.io/boltdb-rs"
+                                class="product-card"
+                                data-category="database"
+                                rel="noopener"
+                                aria-labelledby="boltdb-tag boltdb-title"
+                                aria-describedby="boltdb-desc boltdb-cue"
+                            >
+                                <span class="product-tag" id="boltdb-tag" lang="en">Database</span>
+                                <h3 id="boltdb-title" lang="en">boltdb-rs</h3>
+                                <p id="boltdb-desc">
+                                    纯 Rust 实现的嵌入式键值存储。单文件、<span lang="en">ACID</span> 事务，
+                                    与 Go <span lang="en">bbolt</span> v1.4.0 文件格式完全兼容。
+                                </p>
+                                <span class="sr-only" id="boltdb-cue">（外部链接）</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="tutorials" class="tutorials-section">
+                    <div class="section-header">
+                        <h2 class="section-title" lang="en">Tutorials</h2>
+                        <p class="section-desc">
+                            Hello 系列教程。六门语言的入门到进阶路径，从内存与并发到应用开发。
+                        </p>
+                    </div>
+
+                    <ul class="tutorials-grid">
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/c/"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-c-tag hello-c-title"
+                                aria-describedby="hello-c-desc hello-c-cue"
+                            >
+                                <span class="product-tag" id="hello-c-tag" lang="en">Foundation</span>
+                                <h3 id="hello-c-title" lang="en">Hello C</h3>
+                                <p id="hello-c-desc">
+                                    从指针与内存布局入手，理解 C
+                                    的内存管理与底层硬件交互。
+                                </p>
+                                <span class="sr-only" id="hello-c-cue">（外部链接）</span>
+                            </a>
+                        </li>
+
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/go/about-hello.html"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-go-tag hello-go-title"
+                                aria-describedby="hello-go-desc hello-go-cue"
+                            >
+                                <span class="product-tag" id="hello-go-tag" lang="en">Cloud Native</span>
+                                <h3 id="hello-go-title" lang="en">Hello Go</h3>
+                                <p id="hello-go-desc">
+                                    学习 Go 的并发模型与极简工程结构，构建高并发网络服务。
+                                </p>
+                                <span class="sr-only" id="hello-go-cue">（外部链接）</span>
+                            </a>
+                        </li>
+
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/rust/about-hello.html"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-rust-tag hello-rust-title"
+                                aria-describedby="hello-rust-desc hello-rust-cue"
+                            >
+                                <span class="product-tag" id="hello-rust-tag" lang="en">System</span>
+                                <h3 id="hello-rust-title" lang="en">Hello Rust</h3>
+                                <p id="hello-rust-desc">
+                                    理解所有权、借用与生命周期，用 Rust
+                                    构建内存安全的高性能系统程序。
+                                </p>
+                                <span class="sr-only" id="hello-rust-cue">（外部链接）</span>
+                            </a>
+                        </li>
+
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/swift/about-hello.html"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-swift-tag hello-swift-title"
+                                aria-describedby="hello-swift-desc hello-swift-cue"
+                            >
+                                <span class="product-tag" id="hello-swift-tag" lang="en">Creative</span>
+                                <h3 id="hello-swift-title" lang="en">Hello Swift</h3>
+                                <p id="hello-swift-desc">学习 Swift 与 <span lang="en">SwiftUI</span>，为 Apple 全平台构建原生应用。</p>
+                                <span class="sr-only" id="hello-swift-cue">（外部链接）</span>
+                            </a>
+                        </li>
+
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/python/about-hello.html"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-python-tag hello-python-title"
+                                aria-describedby="hello-python-desc hello-python-cue"
+                            >
+                                <span class="product-tag" id="hello-python-tag" lang="en">AI &amp; Scripting</span>
+                                <h3 id="hello-python-title" lang="en">Hello Python</h3>
+                                <p id="hello-python-desc">
+                                    从语法到数据处理，用 Python
+                                    编写自动化脚本与机器学习入门项目。
+                                </p>
+                                <span class="sr-only" id="hello-python-cue">（外部链接）</span>
+                            </a>
+                        </li>
+
+                        <li class="product-item">
+                            <a
+                                href="https://renyan.org/hello/ruby/about-hello.html"
+                                class="product-card"
+                                data-category="code"
+                                rel="noopener"
+                                aria-labelledby="hello-ruby-tag hello-ruby-title"
+                                aria-describedby="hello-ruby-desc hello-ruby-cue"
+                            >
+                                <span class="product-tag" id="hello-ruby-tag" lang="en">Creative &amp; Scripting</span>
+                                <h3 id="hello-ruby-title" lang="en">Hello Ruby</h3>
+                                <p id="hello-ruby-desc">
+                                    理解 Ruby 的对象模型与元编程，体验 <span lang="en">DSL</span>
+                                    与开发者友好的表达方式。
+                                </p>
+                                <span class="sr-only" id="hello-ruby-cue">（外部链接）</span>
+                            </a>
+                        </li>
+                    </ul>
                 </section>
             </main>
 
-            <section id="projects" class="projects-section">
-                <div class="section-header">
-                    <h2 class="section-title">Projects</h2>
-                    <p class="section-desc">
-                        开源工程项目。从底层存储到 AI 工作空间，
-                        每一行代码与设计文档全部开放。
-                    </p>
-                </div>
-
-                <div class="projects-grid">
-                    <a
-                        href="https://savechina.github.io/boltdb-rs"
-                        class="product-card"
-                        data-category="database"
-                        aria-label="boltdb-rs — 纯 Rust 实现的嵌入式键值存储，兼容 bbolt"
-                    >
-                        <span class="product-tag">Database</span>
-                        <h2>boltdb-rs</h2>
-                        <p>
-                            纯 Rust 实现的嵌入式键值存储。单文件、ACID 事务，
-                            与 Go bbolt v1.4.0 文件格式完全兼容。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/zen"
-                        class="product-card"
-                        data-category="ai"
-                        aria-label="Zenspace — 个人 AI Agentic 工作空间"
-                    >
-                        <span class="product-tag">AI Agentic</span>
-                        <h2>Zenspace</h2>
-                        <p>
-                            个人 AI Agentic 工作空间。自学习知识系统，
-                            构建你的维基，跨会话记忆，随决策进化。
-                        </p>
-                    </a>
-                </div>
-            </section>
-
-            <section id="tutorials" class="tutorials-section">
-                <div class="section-header">
-                    <h2 class="section-title">Tutorials</h2>
-                    <p class="section-desc">
-                        Hello 系列教程。每门语言，只言核心，研透底层。
-                    </p>
-                </div>
-
-                <div class="tutorials-grid">
-                    <a
-                        href="https://renyan.org/hello/c/"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello C — 指针、内存管理与硬件交互"
-                    >
-                        <span class="product-tag">Foundation</span>
-                        <h2>Hello C</h2>
-                        <p>
-                            研透底层逻辑。探索指针、内存管理与硬件交互的奥秘。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/hello/go/about-hello.html"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello Go — 高并发通道与极简开发"
-                    >
-                        <span class="product-tag">Cloud Native</span>
-                        <h2>Hello Go</h2>
-                        <p>
-                            拥抱现代工程。掌握高并发通道与极简开发的生产力哲学。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/hello/rust/about-hello.html"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello Rust — 所有权机制与高性能系统"
-                    >
-                        <span class="product-tag">System</span>
-                        <h2>Hello Rust</h2>
-                        <p>
-                            掌控安全极限。学习所有权机制，构建新一代高性能系统软件。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/hello/swift/about-hello.html"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello Swift — Apple 全平台原生应用"
-                    >
-                        <span class="product-tag">Creative</span>
-                        <h2>Hello Swift</h2>
-                        <p>
-                            优雅的创作艺术。为 Apple
-                            全平台构建丝滑、高效的原生应用。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/hello/python/about-hello.html"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello Python — 机器学习与自动化脚本"
-                    >
-                        <span class="product-tag">AI & Scripting</span>
-                        <h2>Hello Python</h2>
-                        <p>
-                            驾驭数据与智能。以极简语法探索机器学习与自动化脚本的无限可能。
-                        </p>
-                    </a>
-
-                    <a
-                        href="https://renyan.org/hello/ruby/about-hello.html"
-                        class="product-card"
-                        data-category="code"
-                        aria-label="Hello Ruby — 元编程与 DSL"
-                    >
-                        <span class="product-tag">Creative & Scripting</span>
-                        <h2>Hello Ruby</h2>
-                        <p>
-                            编程的诗意表达。体验开发者友好哲学，感受元编程与 DSL
-                            的优雅魅力。
-                        </p>
-                    </a>
-                </div>
-            </section>
-
             <footer>
-                <p>&copy; 2026 RenYan.org Labs // Core Only, Deep Research.</p>
+                <nav class="footer-nav" aria-label="页脚导航">
+                    <a href="#products" class="footer-link" lang="en">Products</a>
+                    <a href="#projects" class="footer-link" lang="en">Projects</a>
+                    <a href="#tutorials" class="footer-link" lang="en">Tutorials</a>
+                    <a
+                        href="https://blog.renyan.org"
+                        class="footer-link"
+                        rel="noopener"
+                        lang="en"
+                    >
+                        Blog <span aria-hidden="true">↗</span><span class="sr-only" lang="zh-CN">（外部链接）</span>
+                    </a>
+                    <a href="#top" class="footer-link" lang="en">
+                        Back to top <span aria-hidden="true">↑</span>
+                    </a>
+                </nav>
+                <p lang="en">&copy; 2026 RenYan.org</p>
             </footer>
         </div>
     </body>
